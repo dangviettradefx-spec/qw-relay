@@ -1,0 +1,122 @@
+{
+  "_ghi_chu": "File cau hinh xuong. Sua ten nguoi o 'names', so nguoi o 'count'. Toa do tinh bang met (x: trai->phai, z: tren->duoi).",
+  "title": "XƯỞNG AN BÌNH",
+  "port": 4317,
+  "coordinator": "dieu_hanh-quan_ly-1",
+  "zones": [
+    {
+      "id": "dieu_hanh",
+      "label": "Phòng điều hành",
+      "color": "#3b82f6",
+      "floor": "#e8edf5",
+      "rect": [17.2, -9.5, 38.4, 5.2],
+      "doors": [
+        { "side": "left", "at": -2.0, "w": 2.4 },
+        { "side": "top", "at": 33.0, "w": 2.0 },
+        { "side": "bottom", "at": 33.0, "w": 2.0 }
+      ],
+      "screen": true,
+      "staff": [
+        { "role": "quan_ly", "label": "Quản lý SX", "count": 2, "station": "desk", "names": ["Điều phối", "Quản lý SX 2"] },
+        { "role": "ky_thuat", "label": "Kỹ thuật", "count": 4, "station": "desk" },
+        { "role": "bao_duong", "label": "Bảo dưỡng", "count": 1, "station": "desk" }
+      ],
+      "decor": ["meeting"]
+    },
+    {
+      "id": "cnc",
+      "label": "Phòng CNC",
+      "color": "#f59e0b",
+      "floor": "#d9dde3",
+      "rect": [-9.4, -9.7, 3.5, 4.9],
+      "doors": [
+        { "side": "right", "at": -2.4, "w": 2.2 },
+        { "side": "bottom", "at": -3.0, "w": 2.2 }
+      ],
+      "staff": [
+        { "role": "lap_trinh", "label": "Lập trình", "count": 2, "station": "desk" },
+        { "role": "dung_may", "label": "Đứng máy", "count": 7, "station": "cnc" }
+      ]
+    },
+    {
+      "id": "san_xuat",
+      "label": "Sản xuất ngoài",
+      "color": "#ef4444",
+      "floor": "#cfd6cf",
+      "rect": [-40.2, -9.0, -10.2, 26.2],
+      "doors": [
+        { "side": "right", "at": 7.7, "w": 3.0 },
+        { "side": "top", "at": -25.0, "w": 4.0 }
+      ],
+      "staff": [
+        { "role": "han", "label": "Thợ hàn", "count": 5, "station": "weld" },
+        { "role": "chan", "label": "Thợ chấn", "count": 2, "station": "brake" },
+        { "role": "lap_rap", "label": "Lắp ráp/mài", "count": 5, "station": "bench" },
+        { "role": "son", "label": "Sơn/hoàn thiện", "count": 3, "station": "paint" }
+      ],
+      "decor": ["pile", "pile", "pile", "forklift"]
+    },
+    {
+      "id": "kho",
+      "label": "Kho (chưa đặt tên)",
+      "color": "#64748b",
+      "floor": "#dcdcd6",
+      "rect": [-9.4, 10.5, 3.5, 26.9],
+      "doors": [
+        { "side": "right", "at": 18.0, "w": 3.0 },
+        { "side": "top", "at": -3.0, "w": 2.2 }
+      ],
+      "staff": [],
+      "decor": ["rack", "rack", "rack", "rack", "rack", "rack", "pile"]
+    },
+    {
+      "id": "qc",
+      "label": "Phòng QC",
+      "color": "#10b981",
+      "floor": "#eef2ef",
+      "rect": [27.7, -27.7, 39.5, -13.7],
+      "doors": [{ "side": "bottom", "at": 33.0, "w": 2.2 }],
+      "staff": [{ "role": "qc", "label": "QC", "count": 5, "station": "qc" }],
+      "decor": ["cmm"]
+    },
+    {
+      "id": "laser",
+      "label": "Máy cắt laser ống",
+      "color": "#a855f7",
+      "floor": "#d9dde3",
+      "rect": [28.1, 9.2, 38.8, 27.7],
+      "doors": [{ "side": "top", "at": 33.0, "w": 2.4 }],
+      "staff": [{ "role": "van_hanh", "label": "Vận hành laser", "count": 1, "station": "laser" }],
+      "decor": ["tubes", "tubes"]
+    }
+  ],
+
+  "_skills": "Skill nao giao cho phong nao. Ten skill khong can tien to 'anthropic-skills:'.",
+  "skills": {
+    "an-binh-fusion-cam": { "zone": "cnc", "role": "lap_trinh", "label": "Lập trình CAM" },
+    "an-binh-dung-3d-kiem-tra": { "zone": "dieu_hanh", "role": "ky_thuat", "label": "Dựng 3D" },
+    "pdf-ban-ve-sang-dxf": { "zone": "dieu_hanh", "role": "ky_thuat", "label": "Vẽ DXF" },
+    "geomagic-designx-reverse-engineering": { "zone": "dieu_hanh", "role": "ky_thuat", "label": "Dựng ngược 3D" },
+    "an-binh-vat-lieu": { "zone": "dieu_hanh", "role": "ky_thuat", "label": "Tra vật liệu" },
+    "an-binh-huong-dan-1-trang": { "zone": "qc", "role": "qc", "label": "Hướng dẫn 1 trang" },
+    "an-binh-ke-hoach-san-xuat": { "zone": "dieu_hanh", "role": "quan_ly", "label": "Kế hoạch SX" },
+    "an-binh-nhap-tang-ca": { "zone": "dieu_hanh", "role": "quan_ly", "label": "Nhập tăng ca" },
+    "an-binh-nhan-dang-han-chan": { "zone": "san_xuat", "role": "chan", "label": "Hàn hay chấn" }
+  },
+
+  "_keywords": "Tu khoa trong cau lenh -> phong nhan viec. Xet tu tren xuong, gap cai nao truoc thi lay.",
+  "keywords": [
+    { "zone": "cnc", "role": "lap_trinh", "words": ["cam", "g-code", "gcode", "lập trình", "đường chạy dao", "dao cụ"] },
+    { "zone": "cnc", "role": "dung_may", "words": ["cnc", "phay", "tiện", "gá phôi"] },
+    { "zone": "laser", "role": "van_hanh", "words": ["laser", "laze", "laz", "cắt ống", "ống"] },
+    { "zone": "qc", "role": "qc", "words": ["qc", "kiểm tra chất lượng", "đo kiểm", "cmm", "dung sai", "biên bản đo"] },
+    { "zone": "san_xuat", "role": "han", "words": ["hàn", "khung hàn"] },
+    { "zone": "san_xuat", "role": "chan", "words": ["chấn", "gấp tôn", "tôn"] },
+    { "zone": "san_xuat", "role": "son", "words": ["sơn", "mạ", "hoàn thiện bề mặt"] },
+    { "zone": "san_xuat", "role": "lap_rap", "words": ["lắp ráp", "mài", "lắp"] },
+    { "zone": "dieu_hanh", "role": "bao_duong", "words": ["bảo dưỡng", "bảo trì", "sửa máy", "hỏng máy"] },
+    { "zone": "dieu_hanh", "role": "quan_ly", "words": ["kế hoạch", "tiến độ", "tăng ca", "đơn hàng", "báo giá", "nhân sự"] },
+    { "zone": "dieu_hanh", "role": "ky_thuat", "words": ["bản vẽ", "3d", "dxf", "step", "pdf", "vật liệu"] }
+  ],
+  "default": { "zone": "dieu_hanh", "role": "ky_thuat" }
+}

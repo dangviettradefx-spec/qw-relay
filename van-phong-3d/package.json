@@ -1,0 +1,12 @@
+{
+  "name": "van-phong-3d",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Van phong / xuong 3D xem cac AI agent cua Claude Code lam viec",
+  "scripts": {
+    "start": "node server.js",
+    "cai": "node install.js",
+    "go": "node install.js --go"
+  },
+  "engines": { "node": ">=18" }
+}
